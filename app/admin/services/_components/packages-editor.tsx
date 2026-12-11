@@ -316,7 +316,7 @@ export function PackagesEditor({ serviceId, initialPackages, onPackagesChange }:
                 disabled={pending}
               />
             </div>
-            <div className="grid gap-3 sm:grid-cols-[1fr,120px]">
+            <div className="grid gap-3 lg:grid-cols-[1fr,120px]">
               <div className="space-y-1.5">
                 <Label htmlFor="pkg-price-from">Price (from)</Label>
                 <Input

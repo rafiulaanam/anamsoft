@@ -11,7 +11,7 @@ export default function ThankYouPage() {
       <div className="mx-auto flex max-w-3xl flex-col items-center justify-center gap-6 px-4 py-20 text-center">
         <Card className="w-full rounded-3xl border p-6 shadow-sm">
           <CardHeader className="space-y-2 p-0">
-            <CardTitle className="text-3xl font-semibold text-slate-900">
+            <CardTitle className="text-2xl font-semibold text-slate-900 sm:text-3xl">
               <span className="inline-flex items-center gap-2">
                 <Check className="h-6 w-6 text-emerald-500" />
                 Thanks for your message
@@ -27,7 +27,7 @@ export default function ThankYouPage() {
             </p>
           </CardContent>
         </Card>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button asChild>
             <Link href="/">Back to home</Link>
           </Button>

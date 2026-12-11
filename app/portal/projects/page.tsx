@@ -28,7 +28,7 @@ export default async function PortalProjectsPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         {projects.length === 0 && (
           <Card className="rounded-2xl border shadow-sm">
             <CardHeader>

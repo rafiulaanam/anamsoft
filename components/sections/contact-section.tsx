@@ -16,11 +16,11 @@ export function ContactSection({ email, whatsapp, serviceOptions }: ContactSecti
           <div className="space-y-6">
             <div className="text-sm font-semibold uppercase tracking-wide text-blush-700">Contact</div>
             <div className="space-y-3">
-              <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900">
-                Let’s talk about your salon website
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900">
+                Let’s talk about your website
               </h2>
               <p className="text-slate-600">
-                Free review, no obligation, honest feedback for beauty and wellness sites.
+                Free review, no obligation, honest feedback for small businesses and studios.
               </p>
             </div>
             <ul className="space-y-2 text-sm text-slate-700">
@@ -31,24 +31,24 @@ export function ContactSection({ email, whatsapp, serviceOptions }: ContactSecti
             <div className="space-y-2 text-sm text-slate-700">
               <div>
                 <span className="font-semibold">Email:</span>{" "}
-                <a className="hover:text-blush-700" href={`mailto:${email}`}>
+                <a className="hover:text-blush-700 break-anywhere" href={`mailto:${email}`}>
                   {email}
                 </a>
               </div>
               <div>
                 <span className="font-semibold">WhatsApp:</span>{" "}
-                <a className="hover:text-blush-700" href={whatsappHref} target="_blank" rel="noreferrer">
+                <a className="hover:text-blush-700 break-anywhere" href={whatsappHref} target="_blank" rel="noreferrer">
                   {whatsapp}
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="rounded-3xl border bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-3xl border bg-white p-5 shadow-sm sm:p-6 lg:p-8">
             <div className="space-y-2">
               <h3 className="text-xl font-semibold text-slate-900">Send a quick message</h3>
               <p className="text-sm text-slate-600">
-                Tell me about your salon and what you want from your website.
+                Tell me about your business and what you want from your website.
               </p>
             </div>
             <div className="mt-6">

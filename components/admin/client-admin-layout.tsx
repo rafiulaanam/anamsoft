@@ -43,7 +43,7 @@ export function ClientAdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-blush-50">
       <div className="flex">
-        <aside className="hidden md:flex w-64 flex-col gap-6 border-r border-slate-200 bg-white/80 px-4 py-6">
+        <aside className="hidden w-64 flex-col gap-6 border-r border-slate-200 bg-white/80 px-4 py-6 lg:flex">
           <div>
             <p className="text-xs uppercase text-slate-500">Anam Soft</p>
             <p className="text-lg font-semibold text-slate-900">Admin</p>
@@ -62,12 +62,12 @@ export function ClientAdminLayout({ children }: { children: React.ReactNode }) {
         </Sheet>
         <main className="flex-1">
           <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/80 backdrop-blur">
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3">
+            <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-6">
               <div>
                 <p className="text-xs uppercase text-slate-500">Anam Soft</p>
                 <p className="text-lg font-semibold text-slate-900">Admin</p>
               </div>
-              <div className="md:hidden">
+              <div className="lg:hidden">
                 <Button
                   variant="outline"
                   size="sm"
@@ -81,7 +81,7 @@ export function ClientAdminLayout({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </header>
-          <div className="px-4 sm:px-6 py-6">{children}</div>
+          <div className="px-4 py-6 sm:px-6">{children}</div>
         </main>
       </div>
     </div>

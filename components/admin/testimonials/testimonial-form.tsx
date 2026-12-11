@@ -107,7 +107,7 @@ export function TestimonialForm({ open, onOpenChange, initialValues, onSave, isS
             />
             <p className="text-xs text-muted-foreground">Current rating: {values.rating ?? 0}</p>
           </div>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>Sort order</Label>
               <Input

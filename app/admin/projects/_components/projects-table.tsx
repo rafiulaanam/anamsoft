@@ -242,7 +242,7 @@ export function ProjectsTable({ data, total, page, pageSize, sort, view }: Props
   return (
     <Card>
       <CardContent className="space-y-4 pt-6">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Input
             placeholder="Quick filter on page..."
             value={filterText}
@@ -277,7 +277,7 @@ export function ProjectsTable({ data, total, page, pageSize, sort, view }: Props
         </div>
 
         <div className="rounded-md border">
-          <Table>
+          <Table className="min-w-[720px]">
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>

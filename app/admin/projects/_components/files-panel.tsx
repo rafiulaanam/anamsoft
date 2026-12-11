@@ -66,7 +66,7 @@ export function FilesPanel({ projectId, files }: Props) {
         <CardTitle>Files</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid gap-3 md:grid-cols-[1fr,1fr,140px]">
+        <div className="grid gap-3 lg:grid-cols-[1fr,1fr,140px]">
           <Input
             placeholder="Name"
             value={form.name}

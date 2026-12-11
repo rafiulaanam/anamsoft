@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAdmin } from "@/lib/auth/guard";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { z } from "zod";
@@ -57,6 +58,7 @@ function parseTechStack(formData: FormData) {
 }
 
 export async function createProject(prevState: any, formData: FormData): Promise<ActionResult<{ id: string }>> {
+  await assertAdmin();
   const parsed = ProjectCreateSchema.safeParse({
     name: (formData.get("name") as string) ?? "",
     slug: (formData.get("slug") as string) ?? "",
@@ -101,6 +103,7 @@ export async function createProject(prevState: any, formData: FormData): Promise
 }
 
 export async function updateProject(projectId: string, prevState: any, formData: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const trashedCheck = await ensureNotTrashed(projectId);
   if (trashedCheck) return trashedCheck;
 
@@ -150,6 +153,7 @@ export async function updateProject(projectId: string, prevState: any, formData:
 }
 
 export async function archiveProject(projectId: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const trashedCheck = await ensureNotTrashed(projectId);
     if (trashedCheck) return trashedCheck;
@@ -167,6 +171,7 @@ export async function archiveProject(projectId: string): Promise<ActionResult> {
 }
 
 export async function unarchiveProject(projectId: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     await prisma.project.update({ where: { id: projectId }, data: { isArchived: false, archivedAt: null } });
     await prisma.projectActivity.create({
@@ -181,6 +186,7 @@ export async function unarchiveProject(projectId: string): Promise<ActionResult>
 }
 
 export async function softDeleteProject(projectId: string, reason?: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const parsed = idSchema.safeParse({ projectId, reason });
     if (!parsed.success) {
@@ -203,6 +209,7 @@ export async function softDeleteProject(projectId: string, reason?: string): Pro
 }
 
 export async function restoreProject(projectId: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     await prisma.project.update({ where: { id: projectId }, data: { deletedAt: null } });
     await prisma.projectActivity.create({
@@ -217,6 +224,7 @@ export async function restoreProject(projectId: string): Promise<ActionResult> {
 }
 
 export async function deleteProjectPermanently(projectId: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const parsed = idSchema.pick({ projectId: true }).safeParse({ projectId });
     if (!parsed.success) {
@@ -238,6 +246,7 @@ export async function deleteProjectPermanently(projectId: string): Promise<Actio
 }
 
 export async function updateProjectStatus(projectId: string, status: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const trashedCheck = await ensureNotTrashed(projectId);
     if (trashedCheck) return trashedCheck;
@@ -273,6 +282,7 @@ const datesSchema = z
   );
 
 export async function setProjectDates(projectId: string, startDate?: string, deadline?: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const trashedCheck = await ensureNotTrashed(projectId);
     if (trashedCheck) return trashedCheck;
@@ -302,6 +312,7 @@ export async function setProjectDates(projectId: string, startDate?: string, dea
 }
 
 export async function duplicateProject(projectId: string): Promise<ActionResult<{ id: string }>> {
+  await assertAdmin();
   try {
     const project = await prisma.project.findUnique({
       where: { id: projectId },

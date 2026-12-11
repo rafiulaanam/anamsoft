@@ -264,7 +264,7 @@ export function LeadDetailView({ lead }: Props) {
       </div>
 
       <Card>
-        <CardContent className="grid gap-4 md:grid-cols-[2fr,1fr] py-6">
+        <CardContent className="grid gap-4 sm:grid-cols-[2fr,1fr] py-6">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" size="sm" asChild>

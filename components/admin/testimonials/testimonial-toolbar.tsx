@@ -29,15 +29,15 @@ export function TestimonialToolbar({
   onAdd,
 }: TestimonialToolbarProps) {
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
       <Input
         placeholder="Search names, subtitles, quotes…"
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
-        className="min-w-[220px]"
+        className="w-full sm:min-w-[220px] sm:w-auto"
       />
       <Select value={filter} onValueChange={(value) => onFilterChange(value as TestimonialToolbarProps["filter"])}>
-        <SelectTrigger className="w-[170px]">
+        <SelectTrigger className="w-full sm:w-[170px]">
           <SelectValue placeholder="Filter" />
         </SelectTrigger>
         <SelectContent>
@@ -47,7 +47,7 @@ export function TestimonialToolbar({
         </SelectContent>
       </Select>
       <Select value={sort} onValueChange={(value) => onSortChange(value as TestimonialToolbarProps["sort"])}>
-        <SelectTrigger className="w-[150px]">
+        <SelectTrigger className="w-full sm:w-[150px]">
           <SelectValue placeholder="Sort by" />
         </SelectTrigger>
         <SelectContent>
@@ -56,7 +56,7 @@ export function TestimonialToolbar({
         </SelectContent>
       </Select>
       <Select value={direction} onValueChange={(value) => onDirectionChange(value as TestimonialToolbarProps["direction"])}>
-        <SelectTrigger className="w-[120px]">
+        <SelectTrigger className="w-full sm:w-[120px]">
           <SelectValue placeholder="Direction" />
         </SelectTrigger>
         <SelectContent>
@@ -64,7 +64,7 @@ export function TestimonialToolbar({
           <SelectItem value="desc">Descending</SelectItem>
         </SelectContent>
       </Select>
-      <Button variant="outline" size="sm" className="ml-auto" onClick={onAdd}>
+      <Button variant="outline" size="sm" className="w-full sm:ml-auto sm:w-auto" onClick={onAdd}>
         <Plus className="mr-2 h-4 w-4" />
         Add testimonial
       </Button>

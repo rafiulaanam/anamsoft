@@ -66,7 +66,7 @@ export default async function LeadDetailPage({ params }: { params: { id: string 
         </TabsList>
 
         <TabsContent value="summary" className="space-y-4">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle>Details</CardTitle>

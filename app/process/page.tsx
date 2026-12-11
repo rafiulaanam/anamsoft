@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Accordion } from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   Phone,
   Mail,
@@ -16,6 +16,18 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { Reveal } from "@/components/motion/reveal";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "How we work | AnamSoft",
+  description:
+    "Our 5-step web design process: discovery, proposal, design, development and launch — with clear responsibilities at every stage.",
+  openGraph: {
+    title: "How we work | AnamSoft",
+    description: "A clear 5-step process from discovery to launch and handover.",
+  },
+};
 
 const steps = [
   {
@@ -137,7 +149,7 @@ export default function ProcessPage() {
       <Navbar />
       <div className="mx-auto max-w-6xl px-4 py-16 space-y-16">
         {/* Hero */}
-        <section className="space-y-4">
+        <Reveal as="section" className="space-y-4">
           <Badge variant="outline" className="rounded-full">
             Process
           </Badge>
@@ -170,17 +182,17 @@ export default function ProcessPage() {
               <Brush className="h-4 w-4 text-blush-600" /> No surprises
             </span>
           </div>
-        </section>
+        </Reveal>
 
         {/* Steps */}
-        <section className="space-y-6">
+        <Reveal as="section" className="space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">How we work together</h2>
             <p className="text-muted-foreground">Six focused steps from discovery to launch and support.</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {steps.map((step, idx) => (
-              <Card key={step.title} className="rounded-2xl border bg-white shadow-sm">
+              <Card key={step.title} className="hover-lift rounded-2xl border bg-white shadow-sm">
                 <CardHeader className="space-y-2">
                   <div className="flex items-center gap-2 text-sm font-semibold text-blush-700">
                     <Badge variant="outline" className="rounded-full">
@@ -216,18 +228,18 @@ export default function ProcessPage() {
               </Card>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* Expectations */}
-        <section className="space-y-6">
+        <Reveal as="section" className="space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">What to expect</h2>
             <p className="text-muted-foreground">
               We keep communication simple and timelines predictable. Here’s what we bring—and what we need from you.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            <Card className="rounded-2xl border bg-white shadow-sm">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Card className="hover-lift rounded-2xl border bg-white shadow-sm">
               <CardHeader>
                 <CardTitle>From AnamSoft</CardTitle>
               </CardHeader>
@@ -240,7 +252,7 @@ export default function ProcessPage() {
                 ))}
               </CardContent>
             </Card>
-            <Card className="rounded-2xl border bg-white shadow-sm">
+            <Card className="hover-lift rounded-2xl border bg-white shadow-sm">
               <CardHeader>
                 <CardTitle>From you</CardTitle>
               </CardHeader>
@@ -254,17 +266,17 @@ export default function ProcessPage() {
               </CardContent>
             </Card>
           </div>
-        </section>
+        </Reveal>
 
         {/* Timeline */}
-        <section className="space-y-6">
+        <Reveal as="section" className="space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">Typical project duration</h2>
             <p className="text-muted-foreground">Timelines vary by scope and response speed, but here’s a typical flow.</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {timeline.map((t) => (
-              <Card key={t.label} className="rounded-2xl border bg-white shadow-sm">
+              <Card key={t.label} className="hover-lift rounded-2xl border bg-white shadow-sm">
                 <CardHeader className="space-y-1">
                   <Badge variant="outline" className="rounded-full">
                     {t.label}
@@ -277,19 +289,19 @@ export default function ProcessPage() {
           <p className="text-sm text-muted-foreground">
             Some projects finish faster; larger builds can take longer. We’ll agree on realistic milestones upfront.
           </p>
-        </section>
+        </Reveal>
 
         {/* Tools & communication */}
-        <section className="space-y-6">
+        <Reveal as="section" className="space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">How we communicate and manage the project</h2>
             <p className="text-muted-foreground">
               Simple channels, clear updates. We keep you informed without overloading you.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tools.map((tool) => (
-              <Card key={tool.title} className="rounded-2xl border bg-white shadow-sm">
+              <Card key={tool.title} className="hover-lift rounded-2xl border bg-white shadow-sm">
                 <CardHeader className="space-y-2">
                   <div className="inline-flex items-center gap-2 rounded-full bg-blush-50 px-3 py-1 text-sm font-semibold text-blush-700">
                     <tool.icon className="h-4 w-4" /> {tool.title}
@@ -299,26 +311,27 @@ export default function ProcessPage() {
               </Card>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* FAQ */}
-        <section className="space-y-4">
+        <Reveal as="section" className="space-y-4">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">Process FAQ</h2>
             <p className="text-muted-foreground">Quick answers to common questions about how we work.</p>
           </div>
-          <Accordion
-            items={faqs.map((item, idx) => ({
-              id: `process-faq-${idx}`,
-              question: item.q,
-              answer: item.a,
-            }))}
-          />
-        </section>
+          <Accordion type="single" collapsible defaultValue="process-faq-0" className="rounded-2xl border bg-white px-5 shadow-sm">
+            {faqs.map((item, idx) => (
+              <AccordionItem key={item.q} value={`process-faq-${idx}`}>
+                <AccordionTrigger className="text-base font-semibold text-slate-900">{item.q}</AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground">{item.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Reveal>
 
         {/* Final CTA */}
-        <section className="rounded-3xl border bg-white px-6 py-8 shadow-sm">
-          <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-center">
+        <Reveal as="section" className="rounded-3xl border bg-white px-6 py-8 shadow-sm gradient-surface">
+          <div className="grid gap-6 sm:grid-cols-[1.3fr_1fr] sm:items-center">
             <div className="space-y-3">
               <h3 className="text-2xl font-semibold text-slate-900">Ready to start or still have questions?</h3>
               <p className="text-muted-foreground">
@@ -360,7 +373,7 @@ export default function ProcessPage() {
               </CardContent>
             </Card>
           </div>
-        </section>
+        </Reveal>
       </div>
     </div>
   );

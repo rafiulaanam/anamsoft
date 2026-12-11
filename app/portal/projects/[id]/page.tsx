@@ -32,7 +32,7 @@ export default async function PortalProjectDetailPage({ params }: { params: { id
         <p className="text-sm text-muted-foreground">{project.type || "Website project"}</p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-[1.5fr,1fr]">
+      <div className="grid gap-6 sm:grid-cols-[1.5fr,1fr]">
         <PortalProjectUpdates updates={project.updates} />
         <PortalProjectChecklist projectId={project.id} tasks={project.tasks} />
       </div>

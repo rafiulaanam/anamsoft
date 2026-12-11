@@ -67,7 +67,7 @@ export function ProjectsFilters({ current }: { current: Filters }) {
 
   return (
     <div className="space-y-3 rounded-lg border bg-card p-4">
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 flex-wrap items-center gap-3">
           <Input
             name="q"

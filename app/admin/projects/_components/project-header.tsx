@@ -42,7 +42,7 @@ export function ProjectHeader({ project, health }: Props) {
 
   return (
     <Card className="sticky top-4 z-10 border bg-card/80 backdrop-blur">
-      <div className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-semibold">{project.name}</h1>

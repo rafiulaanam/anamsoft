@@ -19,7 +19,7 @@ export default function RootMarketingLoading() {
       </section>
       <section className="space-y-4">
         <Skeleton className="h-4 w-28" />
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="space-y-2 rounded-2xl border bg-card p-4">
               <Skeleton className="h-5 w-3/4" />

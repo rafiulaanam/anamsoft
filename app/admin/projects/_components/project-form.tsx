@@ -95,7 +95,7 @@ export function ProjectForm({ action, mode, initialValues }: Props) {
           <CardTitle className="text-lg">{mode === "create" ? "Create project" : "Project details"}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="name">Name</Label>
               <Input
@@ -136,7 +136,7 @@ export function ProjectForm({ action, mode, initialValues }: Props) {
             {fieldError("scopeSummary") && <FieldError message={fieldError("scopeSummary")} />}
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="space-y-2">
               <Label>Status</Label>
               <Select
@@ -181,7 +181,7 @@ export function ProjectForm({ action, mode, initialValues }: Props) {
             </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="space-y-2">
               <Label htmlFor="dueDate">Due date</Label>
               <Input
@@ -220,7 +220,7 @@ export function ProjectForm({ action, mode, initialValues }: Props) {
             </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="space-y-2">
               <Label htmlFor="repoUrl">Repo URL</Label>
               <Input

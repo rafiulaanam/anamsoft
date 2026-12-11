@@ -2,9 +2,21 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Accordion } from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CheckCircle, Phone, Mail, ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { Reveal } from "@/components/motion/reveal";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Pricing | AnamSoft",
+  description:
+    "Clear website packages for small businesses and teams — Starter, Business and Premium. Fixed scope, no hidden fees, custom quote after a free consultation.",
+  openGraph: {
+    title: "Pricing | AnamSoft",
+    description: "Transparent website packages: Starter, Business and Premium. Fixed scope, no hidden fees.",
+  },
+};
 
 const packages = [
   {
@@ -79,7 +91,7 @@ export default function PricingPage() {
       <Navbar />
       <div className="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-16">
         {/* Hero */}
-        <section className="space-y-4">
+        <Reveal as="section" className="space-y-4">
           <Badge variant="outline" className="rounded-full">
             Pricing
           </Badge>
@@ -106,19 +118,19 @@ export default function PricingPage() {
               Email: <span className="font-semibold text-slate-800">hello@anamsoft.com</span>
             </p>
           </div>
-        </section>
+        </Reveal>
 
         {/* Packages */}
-        <section className="space-y-6">
+        <Reveal as="section" className="space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">Packages for different needs</h2>
             <p className="text-muted-foreground">Pick a starting point. We’ll tailor scope after a quick consultation.</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {packages.map((pkg) => (
               <Card
                 key={pkg.name}
-                className={`rounded-2xl border bg-white shadow-sm ${
+                className={`hover-lift rounded-2xl border bg-white shadow-sm ${
                   pkg.badge ? "border-blush-200 shadow-md" : ""
                 }`}
               >
@@ -144,16 +156,17 @@ export default function PricingPage() {
               </Card>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* Comparison */}
-        <section id="compare" className="space-y-4">
+        <Reveal as="section" id="compare" className="space-y-4">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">Compare what’s included</h2>
             <p className="text-muted-foreground">A quick view of differences across Starter, Business, and Premium.</p>
           </div>
+          <p className="text-xs text-muted-foreground sm:hidden">Swipe the table sideways to compare every feature.</p>
           <div className="overflow-x-auto rounded-2xl border bg-white shadow-sm">
-            <table className="min-w-full text-left text-sm">
+            <table className="min-w-[36rem] text-left text-sm">
               <thead className="border-b bg-slate-50 text-slate-700">
                 <tr>
                   <th className="px-4 py-3">Feature</th>
@@ -174,15 +187,15 @@ export default function PricingPage() {
               </tbody>
             </table>
           </div>
-        </section>
+        </Reveal>
 
         {/* How pricing works */}
-        <section className="space-y-4">
+        <Reveal as="section" className="space-y-4">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">How we price projects</h2>
             <p className="text-muted-foreground">Transparent steps and a simple payment structure.</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 title: "Quick discovery",
@@ -197,7 +210,7 @@ export default function PricingPage() {
                 desc: "Any extra work is discussed and approved first. Typical split: 50% start, 50% launch.",
               },
             ].map((item) => (
-              <Card key={item.title} className="rounded-2xl border bg-white shadow-sm">
+              <Card key={item.title} className="hover-lift rounded-2xl border bg-white shadow-sm">
                 <CardHeader className="space-y-2">
                   <CardTitle className="text-base">{item.title}</CardTitle>
                   <CardDescription>{item.desc}</CardDescription>
@@ -205,15 +218,15 @@ export default function PricingPage() {
               </Card>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* Add-ons */}
-        <section className="space-y-4">
+        <Reveal as="section" className="space-y-4">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">Add-ons & ongoing care</h2>
             <p className="text-muted-foreground">Optional extras you can add during the consultation.</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {[
               {
                 title: "Monthly website care",
@@ -236,7 +249,7 @@ export default function PricingPage() {
                 desc: "Booking tools, CRM links, or small custom tools to streamline workflows.",
               },
             ].map((item) => (
-              <Card key={item.title} className="rounded-2xl border bg-white shadow-sm">
+              <Card key={item.title} className="hover-lift rounded-2xl border bg-white shadow-sm">
                 <CardHeader className="space-y-2">
                   <CardTitle className="text-base">{item.title}</CardTitle>
                   <CardDescription>{item.desc}</CardDescription>
@@ -244,28 +257,29 @@ export default function PricingPage() {
               </Card>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* FAQ */}
-        <section className="space-y-4">
+        <Reveal as="section" className="space-y-4">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">Pricing FAQ</h2>
             <p className="text-muted-foreground">
               Clear answers about payments, changes, and what’s included.
             </p>
           </div>
-          <Accordion
-            items={pricingFaqs.map((item, idx) => ({
-              id: `pricing-faq-${idx}`,
-              question: item.q,
-              answer: item.a,
-            }))}
-          />
-        </section>
+          <Accordion type="single" collapsible defaultValue="pricing-faq-0" className="rounded-2xl border bg-white px-5 shadow-sm">
+            {pricingFaqs.map((item, idx) => (
+              <AccordionItem key={item.q} value={`pricing-faq-${idx}`}>
+                <AccordionTrigger className="text-base font-semibold text-slate-900">{item.q}</AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground">{item.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Reveal>
 
         {/* Final CTA */}
-        <section className="rounded-3xl border bg-white px-6 py-8 shadow-sm">
-          <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-center">
+        <Reveal as="section" className="rounded-3xl border bg-white px-6 py-8 shadow-sm gradient-surface">
+          <div className="grid gap-6 sm:grid-cols-[1.3fr_1fr] sm:items-center">
             <div className="space-y-3">
               <h3 className="text-2xl font-semibold text-slate-900">Not sure which package is right for you?</h3>
               <p className="text-muted-foreground">
@@ -307,7 +321,7 @@ export default function PricingPage() {
               </CardContent>
             </Card>
           </div>
-        </section>
+        </Reveal>
       </div>
     </div>
   );

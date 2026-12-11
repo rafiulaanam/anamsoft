@@ -17,7 +17,7 @@ interface CardListSkeletonProps {
 
 export function CardListSkeleton({ cards = 3 }: CardListSkeletonProps) {
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: cards }).map((_, i) => (
         <div key={i} className="space-y-3 rounded-2xl border bg-card p-4">
           <Skeleton className="h-4 w-24" />

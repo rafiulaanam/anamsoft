@@ -6,7 +6,19 @@ import { Phone, Mail, MapPin, ArrowRight, Send } from "lucide-react";
 import { LeadCaptureForm } from "@/components/sections/lead-capture-form";
 import type { Service } from "@prisma/client";
 import { Navbar } from "@/components/navbar";
+import { Reveal } from "@/components/motion/reveal";
 import { getSiteConfig, getPublishedServices } from "@/lib/content/public";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact | AnamSoft",
+  description:
+    "Tell us about your website project. We reply within one business day with clear next steps, honest advice and a realistic plan.",
+  openGraph: {
+    title: "Contact | AnamSoft",
+    description: "Start a website, redesign or audit project — we reply within one business day.",
+  },
+};
 
 export default async function ContactPage() {
   const siteConfig = await getSiteConfig();
@@ -27,7 +39,7 @@ export default async function ContactPage() {
       <Navbar />
       <div className="mx-auto max-w-6xl px-4 py-12 space-y-12">
         {/* Hero */}
-        <section className="space-y-4">
+        <Reveal as="section" className="space-y-4">
           <Badge variant="outline" className="rounded-full">
             Contact
           </Badge>
@@ -37,10 +49,10 @@ export default async function ContactPage() {
           <p className="max-w-3xl text-lg text-muted-foreground">
             Use this form to start a new website, redesign, or ask any questions. I’ll reply quickly with clear next steps.
           </p>
-        </section>
+        </Reveal>
 
         {/* Content grid */}
-        <section className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <Reveal as="section" className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div className="space-y-6">
             <Card className="rounded-2xl border bg-white shadow-sm">
               <CardHeader className="space-y-2">
@@ -123,7 +135,7 @@ export default async function ContactPage() {
               />
             </CardContent>
           </Card>
-        </section>
+        </Reveal>
       </div>
     </main>
   );

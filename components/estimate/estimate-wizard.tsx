@@ -11,7 +11,14 @@ import { AIProjectDescriptionButton } from "@/components/ai/ai-project-descripti
 
 type Step = 1 | 2 | 3 | 4 | 5;
 
-const businessTypes = ["Salon", "Clinic / wellness", "Local service", "E-commerce", "Other"];
+const businessTypes = [
+  "Salon / studio",
+  "Clinic / wellness",
+  "Local service",
+  "E-commerce",
+  "Professional services",
+  "Other",
+];
 const pageOptions = ["Home", "About", "Services", "Gallery/Portfolio", "Pricing", "Blog/News", "Contact"];
 const featureOptions = [
   "Online booking integration",
@@ -119,7 +126,7 @@ export function EstimateWizard() {
   return (
     <Card className="rounded-3xl border bg-card shadow-sm">
       <CardHeader className="space-y-2">
-        <CardTitle className="text-2xl font-semibold">Get a website estimate in 2 minutes</CardTitle>
+        <CardTitle className="text-xl font-semibold sm:text-2xl">Tell us about the project</CardTitle>
         <CardDescription>Answer a few quick questions and we&apos;ll email you a range and next steps.</CardDescription>
         <div className="h-2 w-full rounded-full bg-muted">
           <div
@@ -197,7 +204,7 @@ export function EstimateWizard() {
 
         {step === 4 && (
           <div className="space-y-4">
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-2">
                 <p className="text-sm font-medium">Budget range</p>
                 <div className="flex flex-wrap gap-2">
@@ -232,7 +239,7 @@ export function EstimateWizard() {
               </div>
             </div>
 
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-2">
                 <p className="text-sm font-medium">Your name *</p>
                 <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" />
@@ -242,13 +249,13 @@ export function EstimateWizard() {
                 <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" />
               </div>
             </div>
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-2">
                 <p className="text-sm font-medium">Business / project name</p>
                 <Input
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  placeholder="e.g. Master Cut"
+                  placeholder="e.g. Glow Studio"
                 />
               </div>
               <div className="space-y-2">
@@ -302,17 +309,17 @@ export function EstimateWizard() {
       </CardContent>
 
       {step < 5 && (
-        <CardFooter className="flex items-center justify-between">
-          <Button variant="ghost" onClick={prevStep} disabled={step === 1}>
+        <CardFooter className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <Button variant="ghost" onClick={prevStep} disabled={step === 1} className="w-full sm:w-auto">
             Back
           </Button>
           {step < 4 && (
-            <Button onClick={nextStep} variant="default">
+            <Button onClick={nextStep} variant="default" className="w-full sm:w-auto">
               Next
             </Button>
           )}
           {step === 4 && (
-            <Button onClick={handleSubmit} disabled={isSubmitting}>
+            <Button onClick={handleSubmit} disabled={isSubmitting} className="w-full sm:w-auto">
               {isSubmitting ? "Calculating..." : "Get my estimate"}
             </Button>
           )}

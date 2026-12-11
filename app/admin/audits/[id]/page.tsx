@@ -30,7 +30,7 @@ export default async function AdminAuditDetailPage({ params }: { params: { id: s
         <Badge variant="outline">{audit.status || "NEW"}</Badge>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border bg-card p-4 space-y-3">
           <div>
             <p className="text-sm text-muted-foreground">Name</p>

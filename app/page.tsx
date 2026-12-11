@@ -157,25 +157,25 @@ export default async function HomePage() {
           aria-hidden
         />
 
-        <div className="section-shell max-w-6xl py-20 lg:py-28 grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px] items-start">
+        <div className="section-shell max-w-6xl py-14 sm:py-20 lg:py-28 grid gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] items-start">
           <div className="space-y-5">
             <Reveal>
-              <p className="text-sm uppercase tracking-[0.5em] text-slate-500">
+              <p className="text-xs uppercase tracking-[0.3em] text-slate-500 sm:text-sm sm:tracking-[0.5em]">
                 Web design studio · Vilnius
               </p>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight text-slate-900">
+              <h1 className="text-[2.125rem] leading-tight font-semibold text-slate-900 sm:text-5xl lg:text-6xl">
                 {heroTitle}{" "}
                 <span className="text-gradient">online</span>
               </h1>
             </Reveal>
             <Reveal delay={140}>
-              <p className="text-lg text-slate-700 leading-relaxed max-w-2xl">{heroSubtitle}</p>
+              <p className="text-base leading-relaxed text-slate-700 max-w-2xl sm:text-lg">{heroSubtitle}</p>
             </Reveal>
             <Reveal delay={200}>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button size="lg" className="shadow-soft hover:shadow-lg group" asChild>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button size="lg" className="w-full shadow-soft hover:shadow-lg group sm:w-auto" asChild>
                   <a href={heroPrimaryCtaLink}>
                     {heroPrimaryCtaLabel}
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -184,7 +184,7 @@ export default async function HomePage() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-slate-200 text-slate-700 hover:border-blush-200 hover:text-blush-700"
+                  className="w-full border-slate-200 text-slate-700 hover:border-blush-200 hover:text-blush-700 sm:w-auto"
                   asChild
                 >
                   <a href={heroSecondaryCtaLink}>{heroSecondaryCtaLabel}</a>
@@ -195,7 +195,7 @@ export default async function HomePage() {
               <p className="text-xs text-slate-500">No commitment • Reply within 24h</p>
             </Reveal>
             <Reveal delay={280}>
-              <p className="text-sm text-slate-700 flex items-center gap-2">
+              <p className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
                 <svg
                   aria-label="WhatsApp"
                   xmlns="http://www.w3.org/2000/svg"
@@ -215,16 +215,16 @@ export default async function HomePage() {
               </p>
             </Reveal>
             <Reveal delay={320}>
-              <div className="flex flex-wrap gap-4 text-[0.75rem] text-slate-500 items-center pt-2">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-[0.75rem] text-slate-500">
                 <span className="font-semibold text-slate-700">Based in Vilnius</span>
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="h-3 w-3 text-blush-500" aria-hidden />
                   Mobile-first
                 </span>
-                <span>•</span>
+                <span aria-hidden>•</span>
                 <span>SEO basics</span>
-                <span>•</span>
-                <span>Booking & payment integrations</span>
+                <span aria-hidden>•</span>
+                <span>Booking &amp; payment integrations</span>
               </div>
             </Reveal>
           </div>
@@ -237,8 +237,8 @@ export default async function HomePage() {
               />
               <Card className="relative overflow-hidden rounded-[28px] border border-white/70 bg-white/90 shadow-2xl hover-lift">
                 <CardHeader className="pb-2">
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg font-semibold text-slate-900">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle className="text-base font-semibold text-slate-900 sm:text-lg">
                       Client preview
                     </CardTitle>
                     <Badge variant="outline" className="border-slate-200 text-blush-700">
@@ -337,7 +337,7 @@ export default async function HomePage() {
       <section id="process" className="section-shell max-w-5xl py-16 md:py-20 space-y-6">
         <Reveal>
           <div className="space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900">
               A simple 4-step process
             </h2>
             <p className="text-slate-600">
@@ -375,7 +375,7 @@ export default async function HomePage() {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4 space-y-3">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900">Recent work</h2>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900">Recent work</h2>
               <p className="text-slate-600">
                 Selected projects for studios, local services and growing brands.
               </p>
@@ -396,7 +396,7 @@ export default async function HomePage() {
             </p>
           </Reveal>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {portfolioItems.slice(0, 3).map((item, idx) => (
               <Reveal key={item.id} delay={idx * 80}>
                 <Card className="relative h-full overflow-hidden hover-lift shine">
@@ -440,11 +440,11 @@ export default async function HomePage() {
       <section className="section-shell max-w-5xl py-16 md:py-20 space-y-6">
         <Reveal>
           <div className="space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900">What clients say</h2>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900">What clients say</h2>
             <p className="text-slate-600">A few words from the teams we build for.</p>
           </div>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {testimonialsData.length === 0 ? (
             <p className="text-sm text-slate-600">
               No testimonials published yet — add them via <strong>Admin → Testimonials</strong>.
@@ -471,7 +471,7 @@ export default async function HomePage() {
       <section id="faq" className="section-shell max-w-5xl py-16 md:py-20 space-y-6">
         <Reveal>
           <div className="space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900">
               Frequently asked questions
             </h2>
             <p className="text-slate-600">Straight answers about timelines, pricing and how we work.</p>

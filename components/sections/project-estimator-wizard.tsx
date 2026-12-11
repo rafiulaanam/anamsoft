@@ -16,6 +16,9 @@ const businessTypes = [
   "Nail studio",
   "Spa & wellness",
   "Barber shop",
+  "Restaurant or café",
+  "Professional services",
+  "Retail or shop",
   "Other",
 ];
 
@@ -118,17 +121,17 @@ export function ProjectEstimatorWizard() {
 
   return (
     <section id="estimate" className="py-16 md:py-24 bg-white">
-      <div className="max-w-4xl mx-auto px-4 space-y-8">
+      <div className="mx-auto max-w-4xl space-y-8 px-4 sm:px-6 lg:px-12">
         <div className="text-center space-y-3">
           <Badge className="bg-blush-100 text-blush-700 border border-blush-200">Project estimator</Badge>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900">Get a website estimate in 2 minutes</h2>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900">Get a website estimate in 2 minutes</h2>
           <p className="text-slate-600">
-            Answer a few quick questions and I’ll send you a tailored quote for your salon website.
+            Answer a few quick questions and I’ll send you a tailored quote for your website.
           </p>
         </div>
 
         <Card className="rounded-3xl border shadow-sm">
-          <div className="px-6 pt-6">
+          <div className="px-4 pt-5 sm:px-6 sm:pt-6">
             <div className="flex items-center justify-between text-sm text-slate-600">
               <span>Step {step} of 4</span>
               <span>{progress}%</span>
@@ -144,11 +147,11 @@ export function ProjectEstimatorWizard() {
           <CardContent className="space-y-6 py-6">
             {step === 1 && (
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-slate-900">About your salon</h3>
+                <h3 className="text-lg font-semibold text-slate-900">About your business</h3>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-slate-800">Business type *</label>
                   <select
-                    className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                    className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
                     value={form.businessType}
                     onChange={(e) => setForm((prev) => ({ ...prev, businessType: e.target.value }))}
                   >
@@ -160,13 +163,13 @@ export function ProjectEstimatorWizard() {
                     ))}
                   </select>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-slate-800">Salon name (optional)</label>
+                    <label className="text-sm font-medium text-slate-800">Business name (optional)</label>
                     <Input
                       value={form.salonName}
                       onChange={(e) => setForm((prev) => ({ ...prev, salonName: e.target.value }))}
-                      placeholder="Vilnius Lash Studio"
+                      placeholder="Your business name"
                     />
                   </div>
                   <div className="space-y-2">
@@ -188,7 +191,7 @@ export function ProjectEstimatorWizard() {
                   <label className="text-sm font-medium text-slate-800">Which pages do you need?</label>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {pageOptions.map((page) => (
-                      <label key={page} className="flex items-center gap-2 text-sm text-slate-700">
+                      <label key={page} className="flex min-h-[44px] items-center gap-2 rounded-lg py-1.5 text-sm text-slate-700">
                         <Checkbox
                           checked={form.pagesNeeded.includes(page)}
                           onChange={() => togglePage(page)}
@@ -201,7 +204,7 @@ export function ProjectEstimatorWizard() {
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-slate-800">Booking setup</label>
                   <select
-                    className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                    className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
                     value={form.bookingSetup}
                     onChange={(e) => setForm((prev) => ({ ...prev, bookingSetup: e.target.value }))}
                   >
@@ -219,11 +222,11 @@ export function ProjectEstimatorWizard() {
             {step === 3 && (
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-slate-900">Budget, timeline & goals</h3>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-slate-800">Budget range *</label>
                     <select
-                      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                      className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
                       value={form.budgetRange}
                       onChange={(e) => setForm((prev) => ({ ...prev, budgetRange: e.target.value }))}
                     >
@@ -238,7 +241,7 @@ export function ProjectEstimatorWizard() {
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-slate-800">Timeline *</label>
                     <select
-                      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                      className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
                       value={form.timeline}
                       onChange={(e) => setForm((prev) => ({ ...prev, timeline: e.target.value }))}
                     >
@@ -268,7 +271,7 @@ export function ProjectEstimatorWizard() {
             {step === 4 && (
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-slate-900">Your contact details</h3>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-slate-800">Name *</label>
                     <Input
@@ -283,7 +286,7 @@ export function ProjectEstimatorWizard() {
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
-                      placeholder="you@salon.com"
+                      placeholder="you@company.com"
                     />
                   </div>
                 </div>
@@ -294,14 +297,16 @@ export function ProjectEstimatorWizard() {
             )}
           </CardContent>
 
-          <div className="flex items-center justify-between px-6 pb-6">
-            <Button variant="outline" onClick={prevStep} disabled={step === 1}>
+          <div className="flex flex-col-reverse gap-3 px-4 pb-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pb-6">
+            <Button variant="outline" onClick={prevStep} disabled={step === 1} className="w-full sm:w-auto">
               Back
             </Button>
             {step < 4 ? (
-              <Button onClick={nextStep}>Next</Button>
+              <Button onClick={nextStep} className="w-full sm:w-auto">
+                Next
+              </Button>
             ) : (
-              <Button onClick={submit} disabled={submitting}>
+              <Button onClick={submit} disabled={submitting} className="w-full sm:w-auto">
                 {submitting ? "Submitting..." : "Submit project details"}
               </Button>
             )}

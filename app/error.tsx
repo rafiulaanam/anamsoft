@@ -24,7 +24,7 @@ export default function GlobalError({
             An unexpected error occurred. Please try again, or go back to the homepage. If the problem continues,
             contact support.
           </p>
-          <div className="mt-6 flex justify-center gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               onClick={reset}
               className="inline-flex items-center rounded-full bg-blush-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blush-600"

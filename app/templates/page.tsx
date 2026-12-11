@@ -39,7 +39,7 @@ export default async function TemplatesPage({
           </span>
         </Reveal>
         <Reveal delay={80}>
-          <h1 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="mx-auto mt-5 max-w-3xl font-display text-[2.125rem] font-bold tracking-tight text-slate-900 sm:text-5xl">
             Start from a design that <span className="text-gradient">already works</span>
           </h1>
         </Reveal>

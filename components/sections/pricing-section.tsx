@@ -63,18 +63,18 @@ export async function PricingSection() {
 
   return (
     <section id="pricing" className="py-16 md:py-24 bg-muted/40">
-      <div className="max-w-6xl mx-auto px-4 space-y-10">
+      <div className="section-shell space-y-10">
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-semibold text-blush-700 shadow-sm">
             Pricing
           </span>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900">Simple packages for salons & spas</h2>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900">Simple packages for growing businesses</h2>
           <p className="text-slate-600">
             Every project starts with a free consultation and a clear fixed price. No surprises.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {plans.map((plan) => (
             <Card
               key={plan.id}
@@ -94,7 +94,7 @@ export async function PricingSection() {
                     {plan.serviceTitle}
                   </p>
                 )}
-                <p className="text-3xl font-semibold text-slate-900">{formatCurrency(plan.priceFrom, plan.currency)}</p>
+                <p className="text-2xl sm:text-3xl font-semibold text-slate-900">{formatCurrency(plan.priceFrom, plan.currency)}</p>
                 {plan.description && (
                   <CardDescription className="text-slate-600">{plan.description}</CardDescription>
                 )}
@@ -130,7 +130,7 @@ export async function PricingSection() {
         </div>
 
         <div className="max-w-3xl mx-auto text-center space-y-2 text-sm text-slate-700">
-          <p>Prices are starting points. After a short call, I’ll send a tailored quote based on your salon size and needs.</p>
+          <p>Prices are starting points. After a short call, I’ll send a tailored quote based on your business size and needs.</p>
           <a
             href="#contact"
             className="font-semibold text-blush-700 hover:text-blush-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-300 focus-visible:ring-offset-2"

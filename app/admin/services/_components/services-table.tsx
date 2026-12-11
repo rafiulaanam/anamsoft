@@ -168,7 +168,7 @@ export function ServicesTable({ data, total, page, pageSize, query, status, sort
   return (
     <Card>
       <CardContent className="space-y-4 pt-6">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Tabs
             value={status}
             onValueChange={(v) => setParam("status", v === "all" ? undefined : v)}

@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAdmin } from "@/lib/auth/guard";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { MilestoneSchema, type ActionResult } from "@/lib/validators/project";
@@ -29,6 +30,7 @@ async function ensureProjectActive(projectId: string): Promise<ActionResult | nu
 }
 
 export async function addMilestone(projectId: string, data: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const trashedCheck = await ensureProjectActive(projectId);
   if (trashedCheck) return trashedCheck;
 
@@ -58,6 +60,7 @@ export async function addMilestone(projectId: string, data: FormData): Promise<A
 }
 
 export async function updateMilestone(milestoneId: string, data: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const parsed = MilestoneSchema.partial().safeParse({
     title: (data.get("title") as string) || undefined,
     dueDate: (data.get("dueDate") as string) || undefined,
@@ -91,6 +94,7 @@ export async function updateMilestone(milestoneId: string, data: FormData): Prom
 }
 
 export async function setMilestoneStatus(milestoneId: string, status: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const milestone = await prisma.projectMilestone.findUnique({
       where: { id: milestoneId },
@@ -112,6 +116,7 @@ export async function setMilestoneStatus(milestoneId: string, status: string): P
 }
 
 export async function deleteMilestone(milestoneId: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const milestone = await prisma.projectMilestone.findUnique({
       where: { id: milestoneId },
@@ -130,6 +135,7 @@ export async function deleteMilestone(milestoneId: string): Promise<ActionResult
 }
 
 export async function reorderMilestones(projectId: string, orderedIds: string[]): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const trashedCheck = await ensureProjectActive(projectId);
     if (trashedCheck) return trashedCheck;

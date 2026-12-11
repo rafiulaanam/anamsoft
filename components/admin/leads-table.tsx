@@ -471,7 +471,7 @@ export function LeadsTable({ initialLeads, initialStatusFilter, initialUnreadOnl
       />
 
       <Card>
-        <CardContent className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between py-4">
+        <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between py-4">
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1 text-slate-700 text-sm">
               <Filter className="h-4 w-4" />

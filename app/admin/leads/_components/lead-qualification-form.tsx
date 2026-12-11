@@ -53,7 +53,7 @@ export function LeadQualificationForm({ leadId, notes, isRead, leadScore, scoreR
           <input type="hidden" name="mustHaveFeatures" value={serializeFeatures(features)} />
           <input type="hidden" name="referenceSites" value={serializeReferences(references)} />
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>Budget range</Label>
               <Select name="budgetRange" defaultValue="UNKNOWN">
@@ -86,7 +86,7 @@ export function LeadQualificationForm({ leadId, notes, isRead, leadScore, scoreR
             </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="targetDeadline">Target deadline</Label>
               <Input id="targetDeadline" name="targetDeadline" type="date" />
@@ -97,7 +97,7 @@ export function LeadQualificationForm({ leadId, notes, isRead, leadScore, scoreR
             </div>
           </div>
 
-          <div className="grid gap-3 rounded-lg border border-slate-200 p-3 md:grid-cols-2">
+          <div className="grid gap-3 rounded-lg border border-slate-200 p-3 sm:grid-cols-2">
             <ToggleRow label="Need confirmed" name="bantNeedConfirmed" />
             <ToggleRow label="Timeline confirmed" name="bantTimelineConfirmed" />
             <ToggleRow label="Budget confirmed" name="bantBudgetConfirmed" />
@@ -125,7 +125,7 @@ export function LeadQualificationForm({ leadId, notes, isRead, leadScore, scoreR
               <AccordionTrigger className="px-4">Advanced (MEDDICC-lite)</AccordionTrigger>
               <AccordionContent className="space-y-3 px-4 pb-4">
                 <ToggleRow label="Champion identified" name="championIdentified" />
-                <div className="grid gap-3 md:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <TextBlock name="decisionCriteriaNotes" label="Decision criteria notes" />
                   <TextBlock name="decisionProcessNotes" label="Decision process notes" />
                   <TextBlock name="paperProcessNotes" label="Paper process / procurement" />

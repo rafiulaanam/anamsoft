@@ -70,7 +70,7 @@ export default async function CaseStudyPage({
         </Reveal>
 
         <Reveal delay={110}>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-display text-[2.125rem] font-bold tracking-tight text-slate-900 sm:text-5xl">
             {study.title}
           </h1>
         </Reveal>

@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Accordion } from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   Rocket,
   MousePointerClick,
@@ -18,13 +18,26 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
+import { Reveal } from "@/components/motion/reveal";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Services | AnamSoft",
+  description:
+    "Web design, development, redesigns, integrations and ongoing care plans for small businesses and teams — from landing pages to full business websites.",
+  openGraph: {
+    title: "Services | AnamSoft",
+    description:
+      "Web design, development, redesigns, integrations and ongoing support for growing businesses.",
+  },
+};
 
 const services = [
   {
     icon: Rocket,
     title: "Conversion-focused websites",
     bullets: [
-      "Built for salons, clinics, and local services",
+      "Built for small businesses, studios and growing teams",
       "Fast, mobile-first, SEO-friendly",
       "Clear calls-to-action and booking prompts",
     ],
@@ -121,10 +134,10 @@ const processSteps = [
 ];
 
 const niches = [
-  "Beauty salons, hair & nail studios, barbers",
-  "Clinics & wellness professionals",
-  "Local services (plumbers, cleaners, electricians)",
-  "Small e-commerce & booking sites",
+  "Beauty & wellness: salons, spas, studios",
+  "Local services: trades, cleaners, home businesses",
+  "Professional services: consultants, coaches, studios",
+  "Small e-commerce, portfolios & booking sites",
 ];
 
 const faqs = [
@@ -156,7 +169,7 @@ export default function ServicesPage() {
       <Navbar />
       <div className="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-16">
         {/* Hero */}
-        <section className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
+        <Reveal as="section" className="grid gap-8 sm:grid-cols-[1.2fr_1fr] sm:items-center">
           <div className="space-y-4">
             <Badge variant="outline" className="rounded-full">
               Services
@@ -165,8 +178,8 @@ export default function ServicesPage() {
               Website & digital services
             </h1>
             <p className="text-lg text-muted-foreground">
-              AnamSoft builds modern, fast, mobile-friendly websites and funnels for small businesses—focused on bookings,
-              calls, and conversions.
+              AnamSoft builds modern, fast, mobile-friendly websites and funnels for small businesses and growing
+              teams—focused on leads, bookings, and conversions.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button asChild>
@@ -214,19 +227,19 @@ export default function ServicesPage() {
               </div>
             </CardContent>
           </Card>
-        </section>
+        </Reveal>
 
         {/* Core services */}
-        <section className="space-y-6">
+        <Reveal as="section" className="space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">Core services</h2>
             <p className="text-muted-foreground">
               Practical services to launch, modernize, and support websites that win more bookings and leads.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <Card key={service.title} className="rounded-2xl border bg-white shadow-sm">
+              <Card key={service.title} className="hover-lift rounded-2xl border bg-white shadow-sm">
                 <CardHeader className="space-y-2">
                   <div className="flex items-center gap-2 text-sm font-semibold text-blush-700">
                     <service.icon className="h-4 w-4" />
@@ -244,7 +257,7 @@ export default function ServicesPage() {
               </Card>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* Packages */}
         <section id="packages" className="space-y-6">
@@ -254,11 +267,11 @@ export default function ServicesPage() {
               Choose a starting point. We’ll tailor details after a free consultation.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {packages.map((pkg) => (
               <Card
                 key={pkg.name}
-                className={`rounded-2xl border bg-white shadow-sm ${
+                className={`hover-lift rounded-2xl border bg-white shadow-sm ${
                   pkg.badge ? "border-blush-200 shadow-md" : ""
                 }`}
               >
@@ -291,14 +304,14 @@ export default function ServicesPage() {
         </section>
 
         {/* Process */}
-        <section className="space-y-6">
+        <Reveal as="section" className="space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">How we work</h2>
             <p className="text-muted-foreground">A simple 4-step process from discovery to launch and support.</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, idx) => (
-              <Card key={step.title} className="rounded-2xl border bg-white shadow-sm">
+              <Card key={step.title} className="hover-lift rounded-2xl border bg-white shadow-sm">
                 <CardHeader className="space-y-2">
                   <Badge variant="outline" className="rounded-full">
                     Step {idx + 1}
@@ -309,10 +322,10 @@ export default function ServicesPage() {
               </Card>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* Niches */}
-        <section className="space-y-4">
+        <Reveal as="section" className="space-y-4">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">Who we work with</h2>
             <p className="text-muted-foreground">
@@ -326,26 +339,27 @@ export default function ServicesPage() {
               </Badge>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* FAQ */}
-        <section className="space-y-4">
+        <Reveal as="section" className="space-y-4">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-slate-900">FAQ</h2>
             <p className="text-muted-foreground">Clear answers to common questions about timelines, content, and support.</p>
           </div>
-          <Accordion
-            items={faqs.map((item, idx) => ({
-              id: `faq-${idx}`,
-              question: item.q,
-              answer: item.a,
-            }))}
-          />
-        </section>
+          <Accordion type="single" collapsible defaultValue="faq-0" className="rounded-2xl border bg-white px-5 shadow-sm">
+            {faqs.map((item, idx) => (
+              <AccordionItem key={item.q} value={`faq-${idx}`}>
+                <AccordionTrigger className="text-base font-semibold text-slate-900">{item.q}</AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground">{item.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Reveal>
 
         {/* Final CTA */}
-        <section className="rounded-3xl border bg-white px-6 py-8 shadow-sm">
-          <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-center">
+        <Reveal as="section" className="rounded-3xl border bg-white px-6 py-8 shadow-sm gradient-surface">
+          <div className="grid gap-6 sm:grid-cols-[1.3fr_1fr] sm:items-center">
             <div className="space-y-3">
               <h3 className="text-2xl font-semibold text-slate-900">Ready to talk about your website?</h3>
               <p className="text-muted-foreground">
@@ -387,7 +401,7 @@ export default function ServicesPage() {
               </CardContent>
             </Card>
           </div>
-        </section>
+        </Reveal>
       </div>
     </div>
   );

@@ -97,7 +97,7 @@ export function MilestonesPanel({ projectId, milestones }: Props) {
         <CardTitle>Milestones</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid gap-3 md:grid-cols-[1fr,180px,120px]">
+        <div className="grid gap-3 lg:grid-cols-[1fr,180px,120px]">
           <Input
             placeholder="Milestone title"
             value={form.title}
@@ -120,7 +120,7 @@ export function MilestonesPanel({ projectId, milestones }: Props) {
         ) : (
           <div className="space-y-2">
             {milestones.map((m, idx) => (
-              <div key={m.id} className="flex flex-col gap-2 rounded-md border p-3 md:flex-row md:items-center md:justify-between">
+              <div key={m.id} className="flex flex-col gap-2 rounded-md border p-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
                   <p className="font-medium">{m.title}</p>
                   <p className="text-xs text-muted-foreground">

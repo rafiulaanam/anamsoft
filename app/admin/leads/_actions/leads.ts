@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAdmin } from "@/lib/auth/guard";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { LeadPriority, LeadStatus, ProjectStatus } from "@prisma/client";
@@ -80,6 +81,7 @@ export async function updateLead(
   _prevState: LeadActionState,
   formData: FormData
 ): Promise<LeadActionState<{ leadId: string }>> {
+  await assertAdmin();
   const parsed = updateSchema.safeParse({
     leadId: formData.get("leadId"),
     leadStatus: formData.get("leadStatus") || undefined,
@@ -168,6 +170,7 @@ export async function convertLeadToProject(
   _prevState: LeadActionState,
   formData: FormData
 ): Promise<LeadActionState<{ projectId: string }>> {
+  await assertAdmin();
   const parsed = convertSchema.safeParse({
     leadId: formData.get("leadId"),
     projectName: formData.get("projectName") || undefined,
@@ -233,6 +236,7 @@ export async function archiveLead(
   _prevState: LeadActionState,
   formData: FormData
 ): Promise<LeadActionState<{ leadId: string }>> {
+  await assertAdmin();
   const parsed = deleteSchema.safeParse({ leadId: formData.get("leadId") });
   if (!parsed.success) {
     const { fieldErrors, message } = mapFieldErrors(parsed.error);
@@ -264,6 +268,7 @@ export async function deleteLead(
   _prevState: LeadActionState,
   formData: FormData
 ): Promise<LeadActionState> {
+  await assertAdmin();
   const parsed = deleteSchema.safeParse({ leadId: formData.get("leadId") });
   if (!parsed.success) {
     const { fieldErrors, message } = mapFieldErrors(parsed.error);

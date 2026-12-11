@@ -3,11 +3,21 @@
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
+import { isAdmin } from "@/lib/auth/guard";
 import {
   TemplateCreateSchema,
   TemplateUpdateSchema,
   type TemplateFormState,
 } from "@/lib/validators/templates";
+
+const UNAUTHORIZED: TemplateFormState = {
+  status: "error",
+  message: "You do not have permission to manage templates.",
+};
+
+async function requireAdmin() {
+  return isAdmin();
+}
 
 function optionalString(value: FormDataEntryValue | null) {
   if (typeof value !== "string") return undefined;
@@ -90,6 +100,8 @@ export async function createTemplate(
   _prevState: TemplateFormState,
   formData: FormData,
 ): Promise<TemplateFormState> {
+  if (!(await requireAdmin())) return UNAUTHORIZED;
+
   const parsed = TemplateCreateSchema.safeParse(parseFormData(formData));
 
   if (!parsed.success) {
@@ -124,6 +136,8 @@ export async function updateTemplate(
   _prevState: TemplateFormState,
   formData: FormData,
 ): Promise<TemplateFormState> {
+  if (!(await requireAdmin())) return UNAUTHORIZED;
+
   const parsed = TemplateUpdateSchema.safeParse(parseFormData(formData));
 
   if (!parsed.success) {
@@ -155,16 +169,19 @@ export async function updateTemplate(
 }
 
 export async function toggleTemplatePublished(id: string, isPublished: boolean) {
+  if (!(await requireAdmin())) return;
   await prisma.websiteTemplate.update({ where: { id }, data: { isPublished } });
   revalidateTemplates(id);
 }
 
 export async function toggleTemplateFeatured(id: string, isFeatured: boolean) {
+  if (!(await requireAdmin())) return;
   await prisma.websiteTemplate.update({ where: { id }, data: { isFeatured } });
   revalidateTemplates(id);
 }
 
 export async function moveTemplate(id: string, direction: "up" | "down") {
+  if (!(await requireAdmin())) return;
   const template = await prisma.websiteTemplate.findUnique({ where: { id } });
   if (!template) return;
 
@@ -191,6 +208,7 @@ export async function moveTemplate(id: string, direction: "up" | "down") {
 }
 
 export async function deleteTemplate(id: string) {
+  if (!(await requireAdmin())) return;
   await prisma.websiteTemplate.delete({ where: { id } });
   revalidateTemplates(id);
 }

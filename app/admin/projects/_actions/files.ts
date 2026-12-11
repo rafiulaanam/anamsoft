@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAdmin } from "@/lib/auth/guard";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { FileLinkSchema, type ActionResult } from "@/lib/validators/project";
@@ -30,6 +31,7 @@ async function ensureProjectActive(projectId: string): Promise<ActionResult | nu
 }
 
 export async function addProjectFileLink(projectId: string, data: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const trashedCheck = await ensureProjectActive(projectId);
   if (trashedCheck) return trashedCheck;
 
@@ -57,6 +59,7 @@ export async function addProjectFileLink(projectId: string, data: FormData): Pro
 }
 
 export async function deleteProjectFileLink(fileId: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const file = await prisma.projectFile.findUnique({
       where: { id: fileId },

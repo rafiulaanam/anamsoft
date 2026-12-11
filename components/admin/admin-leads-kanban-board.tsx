@@ -166,7 +166,7 @@ export function AdminLeadsKanbanBoard({ leads }: AdminLeadsKanbanBoardProps) {
 
   return (
     <>
-      <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 mb-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 mb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
             <Filter className="h-4 w-4" />
@@ -199,7 +199,7 @@ export function AdminLeadsKanbanBoard({ leads }: AdminLeadsKanbanBoardProps) {
           </Button>
         </div>
       </div>
-      <div className="flex flex-col gap-4 md:flex-row md:gap-6 overflow-x-auto pb-2">
+      <div className="flex flex-col gap-4 sm:flex-row md:gap-6 overflow-x-auto pb-2">
         {columnsOrder.map((status) => {
           const columnLeads = leadsByStatus[status] ?? [];
           const prettyName = status.toLowerCase().replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());

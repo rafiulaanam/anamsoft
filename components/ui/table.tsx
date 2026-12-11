@@ -28,7 +28,7 @@ const TableRow = ({ className, ...props }: React.HTMLAttributes<HTMLTableRowElem
 TableRow.displayName = "TableRow";
 
 const TableHead = ({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
-  <th className={cn("px-3 py-3 font-semibold", className)} {...props} />
+  <th className={cn("whitespace-nowrap px-3 py-3 font-semibold", className)} {...props} />
 );
 TableHead.displayName = "TableHead";
 

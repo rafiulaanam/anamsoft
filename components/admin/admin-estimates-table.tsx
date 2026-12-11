@@ -126,7 +126,7 @@ export function AdminEstimatesTable({ estimates }: AdminEstimatesTableProps) {
   return (
     <>
       <div className="overflow-x-auto rounded-xl border">
-        <Table>
+        <Table className="min-w-[720px]">
           <TableHeader>
             <TableRow>
               <TableHead>Date</TableHead>
@@ -204,7 +204,7 @@ export function AdminEstimatesTable({ estimates }: AdminEstimatesTableProps) {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div>
                   <p className="text-xs uppercase text-muted-foreground">Business type</p>
                   <p>{selected.businessType}</p>

@@ -151,7 +151,7 @@ export function AdminShell({ children, currentPath, leadsCount, unreadLeadsCount
           size="sm"
           onClick={toggleCollapsed}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="h-8 w-8"
+          className="h-8 w-8 sm:h-8 sm:w-8"
         >
           {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
         </Button>
@@ -164,26 +164,26 @@ export function AdminShell({ children, currentPath, leadsCount, unreadLeadsCount
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "sticky left-0 top-0 hidden h-screen border-r bg-background/95 backdrop-blur transition-[width] duration-300 md:block",
+          "sticky left-0 top-0 hidden h-screen border-r bg-background/95 backdrop-blur transition-[width] duration-300 lg:block",
           isCollapsed ? "w-16" : "w-64"
         )}
       >
         <SidebarContent collapsed={isCollapsed} />
       </aside>
 
-      {/* Mobile sidebar */}
+      {/* Mobile navigation trigger + drawer */}
+      <Button
+        variant="outline"
+        size="sm"
+        className="fixed left-3 top-3 z-30 h-10 w-10 lg:hidden"
+        aria-label="Open navigation"
+        aria-expanded={mobileOpen}
+        onClick={() => setMobileOpen(true)}
+      >
+        <Menu className="h-5 w-5" />
+      </Button>
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <Button
-          variant="outline"
-          size="sm"
-          className="mx-2 mt-2 md:hidden"
-          aria-label="Open navigation"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(true)}
-        >
-          <Menu className="h-5 w-5" />
-        </Button>
-        <SheetContent className="p-0">
+        <SheetContent className="p-0 sm:max-w-[85vw]">
           <SheetHeader className="px-4 pt-4 pb-2">
             <SheetTitle>Admin navigation</SheetTitle>
           </SheetHeader>
@@ -194,9 +194,9 @@ export function AdminShell({ children, currentPath, leadsCount, unreadLeadsCount
       {/* Main content */}
       <div className="flex min-h-screen flex-1 flex-col">
         <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur">
-          <div className="flex items-center justify-between px-4 py-3 md:px-6">
+          <div className="flex items-center justify-between gap-2 px-3 py-3 sm:px-4 lg:px-6">
             <div className="flex items-center gap-3">
-              <div className="hidden md:block">
+              <div className="pl-14 lg:pl-0">
                 <p className="text-xs uppercase text-muted-foreground">AnamSoft</p>
                 <p className="text-lg font-semibold text-foreground">Admin</p>
               </div>
@@ -215,7 +215,7 @@ export function AdminShell({ children, currentPath, leadsCount, unreadLeadsCount
             </div>
           </div>
         </header>
-        <main className="flex-1 px-3 pb-8 pt-4 md:px-6 lg:px-8">{children}</main>
+        <main className="flex-1 px-3 pb-8 pt-4 sm:px-4 lg:px-8">{children}</main>
       </div>
     </div>
   );

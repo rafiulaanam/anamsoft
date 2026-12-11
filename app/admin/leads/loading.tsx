@@ -29,7 +29,7 @@ export default function AdminLeadsLoading() {
       </div>
 
       <Card>
-        <CardContent className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between py-4">
+        <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between py-4">
           <Skeleton className="h-9 w-48" />
           <Skeleton className="h-9 w-64" />
         </CardContent>

@@ -135,7 +135,7 @@ export function AdvancedSettingsForm() {
               checked={values.autoFollowupEnabled}
               onCheckedChange={(v) => onChange("autoFollowupEnabled", v)}
             />
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="autoFollowupDays">Send follow-up after (days)</Label>
                 <Input
@@ -170,7 +170,7 @@ export function AdvancedSettingsForm() {
         <section className="space-y-3">
           <h3 className="text-sm font-semibold text-foreground">Language & locale</h3>
           <div className="space-y-4 rounded-lg border bg-muted/30 p-4">
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="defaultLocale">Default language</Label>
                 <select

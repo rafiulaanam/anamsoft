@@ -74,7 +74,7 @@ export function FaqForm({ open, onOpenChange, initialValues, onSave, isSaving }:
               onChange={(event) => setValues({ ...values, answer: event.target.value })}
             />
           </div>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>Sort order</Label>
               <Input

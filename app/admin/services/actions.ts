@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAdmin } from "@/lib/auth/guard";
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
@@ -115,6 +116,7 @@ export async function createService(
   _prevState: ServiceFormState,
   formData: FormData
 ): Promise<ServiceFormState> {
+  await assertAdmin();
   const parsed = ServiceCreateSchema.safeParse(parseFormData(formData));
 
   if (!parsed.success) {
@@ -148,6 +150,7 @@ export async function updateService(
   _prevState: ServiceFormState,
   formData: FormData
 ): Promise<ServiceFormState> {
+  await assertAdmin();
   const parsed = ServiceUpdateSchema.safeParse(parseFormData(formData));
 
   if (!parsed.success) {
@@ -187,6 +190,7 @@ export async function updateService(
 // -------- Packages --------
 
 export async function fetchPackages(serviceId: string) {
+  await assertAdmin();
   return prisma.servicePackage.findMany({
     where: { serviceId },
     orderBy: { sortOrder: "asc" },
@@ -197,6 +201,7 @@ export async function createPackage(
   serviceId: string,
   formData: FormData
 ): Promise<ActionResponse> {
+  await assertAdmin();
   try {
     const title = (formData.get("title") as string)?.trim();
     const priceFrom = (formData.get("priceFrom") as string)?.trim();
@@ -274,6 +279,7 @@ export async function updatePackage(
   packageId: string,
   formData: FormData
 ): Promise<ActionResponse> {
+  await assertAdmin();
   try {
     const existing = await prisma.servicePackage.findUnique({ where: { id: packageId } });
     if (!existing) return { ok: false, message: "Package not found" };
@@ -360,6 +366,7 @@ export async function updatePackage(
 }
 
 export async function deletePackage(packageId: string): Promise<ActionResponse> {
+  await assertAdmin();
   try {
     const pkg = await prisma.servicePackage.delete({ where: { id: packageId } });
     revalidateService(pkg.serviceId);
@@ -371,6 +378,7 @@ export async function deletePackage(packageId: string): Promise<ActionResponse> 
 }
 
 export async function togglePackageActive(packageId: string): Promise<ActionResponse> {
+  await assertAdmin();
   try {
     const pkg = await prisma.servicePackage.findUnique({ where: { id: packageId } });
     if (!pkg) return { ok: false, message: "Package not found" };
@@ -387,6 +395,7 @@ export async function togglePackageActive(packageId: string): Promise<ActionResp
 }
 
 export async function setPackageRecommended(packageId: string): Promise<ActionResponse> {
+  await assertAdmin();
   try {
     const pkg = await prisma.servicePackage.findUnique({ where: { id: packageId } });
     if (!pkg) return { ok: false, message: "Package not found" };
@@ -419,6 +428,7 @@ export async function movePackage(
   packageId: string,
   direction: "up" | "down"
 ): Promise<ActionResponse> {
+  await assertAdmin();
   try {
     const pkg = await prisma.servicePackage.findUnique({ where: { id: packageId } });
     if (!pkg) return { ok: false, message: "Package not found" };
@@ -487,6 +497,7 @@ export async function addPackageFeature(
   packageId: string,
   text: string
 ): Promise<ActionResponse<string[]>> {
+  await assertAdmin();
   const trimmed = text.trim();
   if (!trimmed) return { ok: false, message: "Feature text is required." };
   return mutatePackageFeatures(
@@ -502,6 +513,7 @@ export async function updatePackageFeature(
   index: number,
   text: string
 ): Promise<ActionResponse<string[]>> {
+  await assertAdmin();
   const trimmed = text.trim();
   if (!trimmed) return { ok: false, message: "Feature text is required." };
   return mutatePackageFeatures(
@@ -521,6 +533,7 @@ export async function deletePackageFeature(
   packageId: string,
   index: number
 ): Promise<ActionResponse<string[]>> {
+  await assertAdmin();
   return mutatePackageFeatures(
     packageId,
     (features) => {
@@ -537,6 +550,7 @@ export async function movePackageFeature(
   index: number,
   direction: "up" | "down"
 ): Promise<ActionResponse<string[]>> {
+  await assertAdmin();
   return mutatePackageFeatures(
     packageId,
     (features) => {

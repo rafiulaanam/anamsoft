@@ -29,7 +29,7 @@ export async function TemplatesShowcase({
           </span>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="mt-5 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
             {title}
           </h2>
         </Reveal>

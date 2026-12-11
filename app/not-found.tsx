@@ -10,7 +10,7 @@ export default function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist or may have been moved. Please check the URL or go back
           to the homepage.
         </p>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
             className="inline-flex items-center rounded-full bg-blush-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blush-600"

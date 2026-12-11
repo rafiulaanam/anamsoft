@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAdmin } from "@/lib/auth/guard";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import type { ActionResult } from "@/lib/validators/project";
@@ -20,6 +21,7 @@ export async function addDeploymentLog(
   projectId: string,
   data: { environment: "STAGING" | "PRODUCTION"; versionTag?: string; notes?: string }
 ): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const trashedCheck = await ensureProjectActive(projectId);
     if (trashedCheck) return trashedCheck;

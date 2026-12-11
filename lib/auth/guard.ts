@@ -12,3 +12,13 @@ export async function isAdmin(): Promise<boolean> {
 export function unauthorizedResponse() {
   return Response.json({ error: "Unauthorized" }, { status: 401 });
 }
+
+/**
+ * Guard for admin server actions. Layout guards do not cover server-action
+ * POST requests, so every mutating action must check the session itself.
+ */
+export async function assertAdmin(): Promise<void> {
+  if (!(await isAdmin())) {
+    throw new Error("Unauthorized");
+  }
+}

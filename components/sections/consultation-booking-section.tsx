@@ -10,16 +10,16 @@ export function ConsultationBookingSection() {
 
   return (
     <section id="consultation" className="py-16 md:py-24 bg-white">
-      <div className="max-w-4xl mx-auto px-4 space-y-8">
+      <div className="mx-auto max-w-4xl px-4 space-y-8 sm:px-6 lg:px-12">
         <div className="space-y-2 text-center">
           <Badge variant="outline" className="rounded-full px-3">
             Free consultation
           </Badge>
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
             Book a 20-minute website consultation
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            We&apos;ll look at your current situation, your salon&apos;s goals, and I&apos;ll suggest the easiest next steps to get more bookings from your website.
+            We&apos;ll look at your current situation, your business goals, and I&apos;ll suggest the easiest next steps to get more bookings from your website.
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export function ConsultationBookingSection() {
           <CardHeader className="space-y-1">
             <CardTitle>Pick a time that works for you</CardTitle>
             <CardDescription>
-              All calls are online (Google Meet / Zoom). No pressure—just practical advice for your salon.
+              All calls are online (Google Meet / Zoom). No pressure—just practical advice for your business.
             </CardDescription>
           </CardHeader>
 
@@ -40,7 +40,7 @@ export function ConsultationBookingSection() {
                 <div className="w-full rounded-2xl border bg-muted/40 p-2">
                   <iframe
                     src={bookingUrl}
-                    className="w-full h-[520px] rounded-xl border-0"
+                    className="h-[440px] w-full rounded-xl border-0 sm:h-[520px]"
                     loading="lazy"
                     title="Book a free consultation with AnamSoft"
                   />
@@ -58,7 +58,7 @@ export function ConsultationBookingSection() {
             )}
           </CardContent>
 
-          <CardFooter className="flex flex-col items-center justify-between gap-3 md:flex-row">
+          <CardFooter className="flex flex-col items-center justify-between gap-3 sm:flex-row">
             <p className="text-xs text-muted-foreground">
               Tip: after booking, add the event to your personal calendar so you don&apos;t forget.
             </p>

@@ -83,7 +83,7 @@ export default async function ServiceDetailPage({
         <div className="mt-6 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
           <div>
             <Reveal delay={60}>
-              <h1 className="font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+              <h1 className="font-display text-[2.125rem] font-bold tracking-tight text-slate-900 sm:text-5xl">
                 {service.title}
               </h1>
             </Reveal>

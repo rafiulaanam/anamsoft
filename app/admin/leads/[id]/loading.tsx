@@ -12,7 +12,7 @@ export default function LeadDetailLoading() {
         <Skeleton className="h-5 w-16 rounded-full" />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Details</CardTitle>

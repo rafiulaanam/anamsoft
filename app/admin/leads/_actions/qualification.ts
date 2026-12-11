@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAdmin } from "@/lib/auth/guard";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
@@ -57,6 +58,7 @@ function revalidate(leadId: string) {
 const idSchema = z.object({ leadId: z.string().min(1, "Lead ID is required") });
 
 export async function markContacted(prev: ActionResult, formData: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const parsed = idSchema.safeParse({ leadId: formData.get("leadId") });
   if (!parsed.success) return mapErrors(parsed.error);
   const { leadId } = parsed.data;
@@ -92,6 +94,7 @@ const scheduleSchema = z.object({
 });
 
 export async function scheduleAppointment(prev: ActionResult, formData: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const parsed = scheduleSchema.safeParse({
     leadId: formData.get("leadId"),
     meetingAt: formData.get("meetingAt"),
@@ -174,6 +177,7 @@ const qualificationSchema = z.object({
 });
 
 export async function saveQualification(prev: ActionResult, formData: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const parsed = qualificationSchema.safeParse({
     leadId: formData.get("leadId"),
     budgetRange: formData.get("budgetRange"),
@@ -341,6 +345,7 @@ function computeQualificationScore(input: {
 }
 
 export async function markQualifiedToBuy(prev: ActionResult, formData: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const parsed = idSchema.safeParse({ leadId: formData.get("leadId") });
   if (!parsed.success) return mapErrors(parsed.error);
   const { leadId } = parsed.data;
@@ -380,6 +385,7 @@ const notFitSchema = z.object({
 });
 
 export async function markNotAFit(prev: ActionResult, formData: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const parsed = notFitSchema.safeParse({
     leadId: formData.get("leadId"),
     reason: formData.get("reason"),
@@ -417,6 +423,7 @@ const followUpSchema = z.object({
 });
 
 export async function setNextFollowUp(prev: ActionResult, formData: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const parsed = followUpSchema.safeParse({
     leadId: formData.get("leadId"),
     nextFollowUpAt: formData.get("nextFollowUpAt"),

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Eye, EyeOff, Sparkles, Github, Mail } from "lucide-react";
+import { Eye, EyeOff, Sparkles } from "lucide-react";
 import { AlertTriangle } from "lucide-react";
 
 export default function LoginPage() {
@@ -154,7 +154,7 @@ export default function LoginPage() {
                 </button>
               </div>
             </div>
-            <div className="flex items-center justify-between text-sm text-slate-700">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-700">
               <label className="flex items-center gap-2">
                 <Checkbox
                   id="remember"
@@ -209,23 +209,6 @@ export default function LoginPage() {
               {loading ? "Signing in..." : "Log In"}
             </Button>
           </form>
-
-          <div className="flex items-center gap-3 text-sm text-slate-500">
-            <div className="h-px flex-1 bg-slate-200" />
-            <span>or</span>
-            <div className="h-px flex-1 bg-slate-200" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="outline" className="w-full" type="button">
-              <Mail className="h-4 w-4 mr-2" />
-              Email link
-            </Button>
-            <Button variant="outline" className="w-full" type="button">
-              <Github className="h-4 w-4 mr-2" />
-              GitHub
-            </Button>
-          </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-3">
           <p className="text-sm text-center text-slate-700">

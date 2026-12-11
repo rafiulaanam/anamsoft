@@ -93,7 +93,7 @@ export function TemplatesTable({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
@@ -102,11 +102,11 @@ export function TemplatesTable({
           }}
           onBlur={() => setParam("q", search)}
           placeholder="Search templates…"
-          className="max-w-xs"
+          className="w-full sm:max-w-xs"
         />
 
         <Select value={category} onValueChange={(value) => setParam("category", value)}>
-          <SelectTrigger className="w-48">
+          <SelectTrigger className="w-full sm:w-48">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
           <SelectContent>
@@ -120,7 +120,7 @@ export function TemplatesTable({
         </Select>
 
         <Select value={status} onValueChange={(value) => setParam("status", value)}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="w-full sm:w-40">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -130,14 +130,14 @@ export function TemplatesTable({
           </SelectContent>
         </Select>
 
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground sm:ml-auto">
           {total} template{total === 1 ? "" : "s"}
         </p>
       </div>
 
       <Card>
         <CardContent className="p-0">
-          <Table>
+          <Table className="min-w-[720px]">
             <TableHeader>
               <TableRow>
                 <TableHead>Template</TableHead>
@@ -266,7 +266,7 @@ export function TemplatesTable({
       </Card>
 
       {totalPages > 1 ? (
-        <div className="flex items-center justify-between text-sm text-muted-foreground">
+        <div className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>
             Page {page} of {totalPages}
           </span>

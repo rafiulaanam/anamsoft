@@ -92,7 +92,7 @@ export function TemplateForm({ mode, initialValues, action }: Props) {
         router.refresh();
       }
     }
-  }, [mode, router, state.status]);
+  }, [mode, router, state.status, toast]);
 
   const update = <K extends keyof TemplateFormValues>(key: K, value: TemplateFormValues[K]) => {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -106,7 +106,7 @@ export function TemplateForm({ mode, initialValues, action }: Props) {
         <CardHeader>
           <CardTitle>Basics</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-5 md:grid-cols-2">
+        <CardContent className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="title">Title</Label>
             <Input
@@ -167,7 +167,7 @@ export function TemplateForm({ mode, initialValues, action }: Props) {
             ) : null}
           </div>
 
-          <div className="space-y-2 md:col-span-2">
+          <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="summary">Summary</Label>
             <Textarea
               id="summary"
@@ -182,7 +182,7 @@ export function TemplateForm({ mode, initialValues, action }: Props) {
             ) : null}
           </div>
 
-          <div className="space-y-2 md:col-span-2">
+          <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="description">Full description</Label>
             <Textarea
               id="description"
@@ -203,8 +203,8 @@ export function TemplateForm({ mode, initialValues, action }: Props) {
         <CardHeader>
           <CardTitle>Media & links</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-5 md:grid-cols-2">
-          <div className="space-y-2 md:col-span-2">
+        <CardContent className="grid gap-5 sm:grid-cols-2">
+          <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="thumbnailUrl">Thumbnail URL</Label>
             <Input
               id="thumbnailUrl"
@@ -218,7 +218,7 @@ export function TemplateForm({ mode, initialValues, action }: Props) {
             ) : null}
           </div>
 
-          <div className="space-y-2 md:col-span-2">
+          <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="previewImages">Preview image URLs (one per line)</Label>
             <Textarea
               id="previewImages"
@@ -258,7 +258,7 @@ export function TemplateForm({ mode, initialValues, action }: Props) {
         <CardHeader>
           <CardTitle>Details</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-5 md:grid-cols-2">
+        <CardContent className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="features">Features (one per line)</Label>
             <Textarea

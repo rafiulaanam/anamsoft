@@ -43,8 +43,8 @@ export function ProjectOverview({ project, health, reqPct }: Props) {
   ];
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      <Card className="md:col-span-2">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Card className="sm:col-span-2">
         <CardHeader>
           <CardTitle>Scope summary</CardTitle>
         </CardHeader>
@@ -79,11 +79,11 @@ export function ProjectOverview({ project, health, reqPct }: Props) {
         </CardContent>
       </Card>
 
-      <Card className="md:col-span-3">
+      <Card className="lg:col-span-3">
         <CardHeader>
           <CardTitle>Links</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-3 md:grid-cols-3">
+        <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {urls.map((u) => (
             <LinkCard key={u.label} label={u.label} value={u.value} />
           ))}

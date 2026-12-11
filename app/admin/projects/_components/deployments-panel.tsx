@@ -55,7 +55,7 @@ export function DeploymentsPanel({ projectId, deployments }: Props) {
         <CardTitle>Deployments</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid gap-3 md:grid-cols-[1fr,1fr,120px]">
+        <div className="grid gap-3 lg:grid-cols-[1fr,1fr,120px]">
           <Select value={form.environment} onValueChange={(v) => setForm((f) => ({ ...f, environment: v }))}>
             <SelectTrigger>
               <SelectValue placeholder="Environment" />

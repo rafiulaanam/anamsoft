@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAdmin } from "@/lib/auth/guard";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { RequirementSchema, type ActionResult } from "@/lib/validators/project";
@@ -30,6 +31,7 @@ async function ensureProjectActive(projectId: string): Promise<ActionResult | nu
 }
 
 export async function addRequirement(projectId: string, data: FormData): Promise<ActionResult> {
+  await assertAdmin();
   const trashedCheck = await ensureProjectActive(projectId);
   if (trashedCheck) return trashedCheck;
 
@@ -56,6 +58,7 @@ export async function addRequirement(projectId: string, data: FormData): Promise
 }
 
 export async function toggleRequirementDone(requirementId: string): Promise<ActionResult> {
+  await assertAdmin();
   const idSchema = z.string().min(1, "Requirement ID is required");
   const parsedId = idSchema.safeParse(requirementId);
   if (!parsedId.success) {
@@ -81,6 +84,7 @@ export async function toggleRequirementDone(requirementId: string): Promise<Acti
 }
 
 export async function deleteRequirement(requirementId: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const req = await prisma.projectRequirement.findUnique({
       where: { id: requirementId },
@@ -102,6 +106,7 @@ export async function reorderRequirements(
   projectId: string,
   orderedIds: string[]
 ): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const trashedCheck = await ensureProjectActive(projectId);
     if (trashedCheck) return trashedCheck;
@@ -119,6 +124,7 @@ export async function reorderRequirements(
 }
 
 export async function bulkToggleGroupDone(projectId: string, group: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const reqs = await prisma.projectRequirement.findMany({ where: { projectId, group } });
     const allDone = reqs.every((r) => r.isDone);

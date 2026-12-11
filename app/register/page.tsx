@@ -7,7 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Eye, EyeOff, Sparkles, Github, Mail } from "lucide-react";
+import { Eye, EyeOff, Sparkles } from "lucide-react";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -113,23 +113,6 @@ export default function RegisterPage() {
               {loading ? "Creating..." : "Create account"}
             </Button>
           </form>
-
-          <div className="flex items-center gap-3 text-sm text-slate-500">
-            <div className="h-px flex-1 bg-slate-200" />
-            <span>or</span>
-            <div className="h-px flex-1 bg-slate-200" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="outline" className="w-full" type="button">
-              <Mail className="h-4 w-4 mr-2" />
-              Email link
-            </Button>
-            <Button variant="outline" className="w-full" type="button">
-              <Github className="h-4 w-4 mr-2" />
-              GitHub
-            </Button>
-          </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-3">
           <p className="text-sm text-center text-slate-700">

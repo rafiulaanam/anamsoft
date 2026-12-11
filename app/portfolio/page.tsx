@@ -33,7 +33,7 @@ export default async function PortfolioPage() {
           </span>
         </Reveal>
         <Reveal delay={80}>
-          <h1 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="mx-auto mt-5 max-w-3xl font-display text-[2.125rem] font-bold tracking-tight text-slate-900 sm:text-5xl">
             Websites that <span className="text-gradient">did their job</span>
           </h1>
         </Reveal>

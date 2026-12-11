@@ -130,7 +130,7 @@ export function RequirementsPanel({ projectId, requirements }: Props) {
         <CardTitle>Requirements</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid gap-3 md:grid-cols-[180px,1fr,120px]">
+        <div className="grid gap-3 lg:grid-cols-[180px,1fr,120px]">
           <Input
             placeholder="Group"
             value={form.group}

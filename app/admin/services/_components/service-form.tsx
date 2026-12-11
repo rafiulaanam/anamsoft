@@ -96,7 +96,7 @@ export function ServiceForm({ initialValues, action, mode, showTabs }: ServiceFo
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="title">Title</Label>
             <Input
@@ -155,7 +155,7 @@ export function ServiceForm({ initialValues, action, mode, showTabs }: ServiceFo
           {fieldError("description") && <FieldError message={fieldError("description")} />}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="icon">Icon (optional)</Label>
             <Input
@@ -180,7 +180,7 @@ export function ServiceForm({ initialValues, action, mode, showTabs }: ServiceFo
           </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-[1fr,auto,auto]">
+        <div className="grid gap-4 lg:grid-cols-[1fr,auto,auto]">
           <div className="space-y-2">
             <Label htmlFor="startingPrice">Starting price</Label>
             <Input
@@ -223,7 +223,7 @@ export function ServiceForm({ initialValues, action, mode, showTabs }: ServiceFo
           </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="deliveryDaysMin">Delivery days (min)</Label>
             <Input

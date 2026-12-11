@@ -131,7 +131,7 @@ export function LeadCaptureForm({
         className="pointer-events-none absolute left-[-9999px] opacity-0"
         aria-hidden
       />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="fullName">Full name *</Label>
           <Input
@@ -155,7 +155,7 @@ export function LeadCaptureForm({
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="phone">Phone</Label>
           <Input
@@ -166,7 +166,7 @@ export function LeadCaptureForm({
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="company">Business / salon</Label>
+          <Label htmlFor="company">Business name</Label>
           <Input
             id="company"
             placeholder="Glow Studio"
@@ -186,7 +186,7 @@ export function LeadCaptureForm({
         />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="serviceInterest">Service you need</Label>
           <Input
@@ -215,7 +215,7 @@ export function LeadCaptureForm({
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="timeline">Timeline</Label>
           <Input

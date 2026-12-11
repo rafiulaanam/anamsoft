@@ -9,6 +9,8 @@
   ],
   "buildSteps": [
     { "name": "Generate Prisma Client", "command": "npx prisma generate" },
+    { "name": "Apply Migrations", "command": "npx prisma migrate deploy" },
+    { "name": "Seed Database", "command": "npm run db:seed" },
     { "name": "Build Project", "command": "npm run build" }
   ],
   "runStep": [

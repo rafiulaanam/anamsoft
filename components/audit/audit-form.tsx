@@ -81,8 +81,8 @@ export default function AuditForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border bg-card p-6 shadow-sm space-y-5">
-      <div className="grid gap-4 md:grid-cols-2">
+    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <label className="text-sm font-medium text-slate-900">Name *</label>
           <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
@@ -98,13 +98,13 @@ export default function AuditForm() {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <label className="text-sm font-medium text-slate-900">Business name</label>
           <Input
             value={form.businessName}
             onChange={(e) => setForm({ ...form, businessName: e.target.value })}
-            placeholder="Salon / business name"
+            placeholder="Your business name"
           />
         </div>
         <div className="space-y-2">
@@ -123,7 +123,7 @@ export default function AuditForm() {
         <Input
           value={form.businessType}
           onChange={(e) => setForm({ ...form, businessType: e.target.value })}
-          placeholder="Hair salon, nail studio, spa, etc."
+          placeholder="Salon, studio, restaurant, services..."
         />
       </div>
 

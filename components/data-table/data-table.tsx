@@ -44,7 +44,7 @@ export function DataTable<T>({
 
   return (
     <div className="space-y-3">
-      <Table>
+      <Table className="min-w-[640px]">
         <TableHeader>
           <TableRow>
             {selection?.selectable && (
@@ -92,7 +92,7 @@ export function DataTable<T>({
         </TableBody>
       </Table>
 
-      <div className="flex items-center justify-between text-sm text-muted-foreground">
+      <div className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <div>
           Page {page} of {totalPages}
         </div>
