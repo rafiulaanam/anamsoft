@@ -48,8 +48,11 @@ export function Navbar() {
     const navLinks = [
       { href: "/", label: "Home", type: "route" as const },
       { href: "/services", label: "Services", type: "route" as const },
+      { href: "/templates", label: "Templates", type: "route" as const },
+      { href: "/portfolio", label: "Work", type: "route" as const },
       { href: "/pricing", label: "Pricing", type: "route" as const },
       { href: "/process", label: "Process", type: "route" as const },
+      { href: "/faq", label: "FAQ", type: "route" as const },
       { href: "/about", label: "About", type: "route" as const },
       { href: "/contact", label: "Contact", type: "route" as const },
     ];

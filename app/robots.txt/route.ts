@@ -4,6 +4,11 @@ const siteUrl = "https://anamsoft.com";
 
 const robots = `User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /portal
+Disallow: /login
+Disallow: /register
 
 Sitemap: ${siteUrl}/sitemap.xml
 `;

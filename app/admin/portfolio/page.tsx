@@ -37,7 +37,7 @@ export default function AdminPortfolioPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/portfolio");
+      const res = await fetch("/api/portfolio?scope=all");
       if (!res.ok) throw new Error("Failed to load portfolio");
       const data = await res.json();
       setItems(data.data ?? []);

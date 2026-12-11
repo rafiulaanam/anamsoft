@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
+import { isAdmin, unauthorizedResponse } from "@/lib/auth/guard";
 
 function notFound() {
   return NextResponse.json({ error: "Portfolio item not found" }, { status: 404 });
@@ -18,6 +19,8 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+  if (!(await isAdmin())) return unauthorizedResponse();
+
   try {
     const existing = await prisma.portfolioItem.findUnique({ where: { id: params.id } });
     if (!existing) return notFound();
@@ -52,6 +55,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 }
 
 export async function DELETE(_req: NextRequest, { params }: { params: { id: string } }) {
+  if (!(await isAdmin())) return unauthorizedResponse();
+
   try {
     const existing = await prisma.portfolioItem.findUnique({ where: { id: params.id } });
     if (!existing) return notFound();

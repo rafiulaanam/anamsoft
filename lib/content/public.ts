@@ -2,9 +2,9 @@ import { cache } from "react";
 import { prisma } from "@/lib/db";
 
 const DEFAULT_SITE_CONFIG = {
-  heroTitle: "Websites for beauty salons & spas in Vilnius",
+  heroTitle: "Websites that win you customers",
   heroSubtitle:
-    "At Anam Soft, I build modern, mobile-friendly websites for beauty salons, nail & hair studios, and spas in Vilnius so they can get more online bookings and loyal clients.",
+    "AnamSoft builds fast, modern websites for small businesses, studios and local services — so you look credible online and turn visitors into enquiries.",
   email: "hello@anamsoft.com",
   whatsapp: "+370 611 04553",
   heroPrimaryCtaLabel: "Get a 2-minute estimate",
@@ -13,12 +13,17 @@ const DEFAULT_SITE_CONFIG = {
   heroSecondaryCtaLink: "#consultation",
 };
 
+const SITE_CONFIG_ID = "site_config_default";
+
 export const getSiteConfig = cache(async () => {
-  let config = await prisma.siteConfig.findFirst();
-  if (!config) {
-    config = await prisma.siteConfig.create({ data: DEFAULT_SITE_CONFIG });
-  }
-  return config;
+  const config = await prisma.siteConfig.findUnique({ where: { id: SITE_CONFIG_ID } });
+  if (config) return config;
+
+  return prisma.siteConfig.upsert({
+    where: { id: SITE_CONFIG_ID },
+    update: {},
+    create: { id: SITE_CONFIG_ID, ...DEFAULT_SITE_CONFIG },
+  });
 });
 
 export const getPublishedServices = cache(async () => {
@@ -54,6 +59,27 @@ export const getPublishedFaqs = cache(async () => {
     where: { isPublished: true },
     orderBy: [
       { sortOrder: "asc" },
+      { createdAt: "desc" },
+    ],
+  });
+});
+
+export const getPublishedTemplates = cache(async () => {
+  return prisma.websiteTemplate.findMany({
+    where: { isPublished: true },
+    orderBy: [
+      { isFeatured: "desc" },
+      { sortOrder: "asc" },
+      { createdAt: "desc" },
+    ],
+  });
+});
+
+export const getPublishedCaseStudies = cache(async () => {
+  return prisma.caseStudy.findMany({
+    where: { isPublished: true },
+    orderBy: [
+      { order: "asc" },
       { createdAt: "desc" },
     ],
   });

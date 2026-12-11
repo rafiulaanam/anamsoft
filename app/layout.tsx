@@ -7,21 +7,21 @@ import { ScrollToTop } from "@/components/scroll-to-top";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Anam Soft – Websites for beauty salons & spas in Vilnius",
+  title: "AnamSoft – Websites for small businesses, studios & local services",
   description:
-    "Anam Soft builds modern, mobile-friendly websites for beauty salons, nail & hair studios, and spas in Vilnius so they can get more online bookings and loyal clients.",
+    "AnamSoft builds fast, modern websites for small businesses, studios and local services — designed to look credible online and turn visitors into enquiries.",
   keywords: [
-    "beauty salon website",
-    "spa website",
+    "small business website",
+    "website design Lithuania",
     "Vilnius web designer",
-    "salon booking website",
-    "nail studio website",
-    "hair studio website",
+    "studio website",
+    "booking website",
+    "business website templates",
   ],
   openGraph: {
-    title: "Anam Soft – Websites for beauty salons & spas in Vilnius",
+    title: "AnamSoft – Websites for small businesses, studios & local services",
     description:
-      "Anam Soft builds modern, mobile-friendly websites for beauty salons, nail & hair studios, and spas in Vilnius so they can get more online bookings and loyal clients.",
+      "AnamSoft builds fast, modern websites for small businesses, studios and local services — designed to look credible online and turn visitors into enquiries.",
     url: "https://anamsoft.com",
     siteName: "Anam Soft",
     type: "website",
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anam Soft – Websites for beauty salons & spas in Vilnius",
+    title: "AnamSoft – Websites for small businesses, studios & local services",
     description:
-      "Anam Soft builds modern, mobile-friendly websites for beauty salons, nail & hair studios, and spas in Vilnius so they can get more online bookings and loyal clients.",
+      "AnamSoft builds fast, modern websites for small businesses, studios and local services — designed to look credible online and turn visitors into enquiries.",
   },
 };
 

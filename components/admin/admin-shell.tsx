@@ -25,6 +25,7 @@ import {
   Briefcase,
   FileText,
   Box,
+  LayoutTemplate,
 } from "lucide-react";
 import type { Route } from "next";
 
@@ -38,6 +39,7 @@ interface AdminShellProps {
 const adminNavItems: { label: string; href: Route; icon: React.ComponentType<{ className?: string }> }[] = [
   { label: "Overview", href: "/admin" as Route, icon: LayoutDashboard },
   { label: "Services", href: "/admin/services" as Route, icon: Layers },
+  { label: "Templates", href: "/admin/templates" as Route, icon: LayoutTemplate },
   { label: "Portfolio", href: "/admin/portfolio" as Route, icon: Image },
   { label: "Leads", href: "/admin/leads" as Route, icon: Mail },
   { label: "Projects", href: "/admin/projects" as Route, icon: FileSpreadsheet },

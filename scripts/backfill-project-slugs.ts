@@ -12,51 +12,36 @@ function slugify(input: string): string {
 }
 
 async function main() {
-  // Find projects with missing/empty slug via raw Mongo command to avoid schema type issues.
-  const res = (await prisma.$runCommandRaw({
-    aggregate: "Project",
-    pipeline: [
-      { $match: { $or: [{ slug: null }, { slug: "" }, { slug: { $exists: false } }] } },
-      { $project: { _id: 1, name: 1 } },
-    ],
-    cursor: {},
-  })) as any;
+  const projects = await prisma.project.findMany({
+    where: { OR: [{ slug: null }, { slug: "" }] },
+    select: { id: true, name: true },
+  });
 
-  const docs: { _id: { $oid: string } | string; name?: string }[] = res?.cursor?.firstBatch ?? [];
-  if (!docs.length) {
+  if (!projects.length) {
     console.log("No projects with missing slug found.");
     return;
   }
 
   const existingSlugs = new Set<string>();
-  // Collect current slugs to avoid collisions
   const current = await prisma.project.findMany({ select: { slug: true } });
   current.forEach((p) => {
     if (p.slug) existingSlugs.add(p.slug);
   });
 
-  for (const doc of docs) {
-    const base = slugify(doc.name || "project");
-    let candidate = base || `project`;
+  for (const project of projects) {
+    const base = slugify(project.name || "project");
+    let candidate = base || "project";
     let suffix = 1;
     while (existingSlugs.has(candidate)) {
       candidate = `${base || "project"}-${suffix++}`;
     }
     existingSlugs.add(candidate);
 
-    const id = (doc._id as any)?.$oid || (doc._id as any);
-    await prisma.$runCommandRaw({
-      update: "Project",
-      updates: [
-        {
-          q: { _id: { $oid: id } },
-          u: { $set: { slug: candidate } },
-          multi: false,
-          upsert: false,
-        },
-      ],
+    await prisma.project.update({
+      where: { id: project.id },
+      data: { slug: candidate },
     });
-    console.log(`Updated project ${id} -> slug "${candidate}"`);
+    console.log(`Updated project ${project.id} -> slug "${candidate}"`);
   }
 }
 

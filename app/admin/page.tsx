@@ -21,9 +21,10 @@ type LeadRow = {
 
 export default async function AdminOverviewPage() {
   const now = new Date();
-  const [servicesCount, portfolioCount, leadsCount, unreadLeadsCount, recentLeads] = await Promise.all([
+  const [servicesCount, portfolioCount, templatesCount, leadsCount, unreadLeadsCount, recentLeads] = await Promise.all([
     prisma.service.count({ where: { deletedAt: null } }).catch(() => 0),
     prisma.portfolioItem.count().catch(() => 0),
+    prisma.websiteTemplate.count().catch(() => 0),
     prisma.lead.count().catch(() => 0),
     prisma.lead.count({ where: { unread: true } }).catch(() => 0),
     prisma.lead
@@ -52,6 +53,7 @@ export default async function AdminOverviewPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard label="Services" value={servicesCount} href="/admin/services" />
+        <KpiCard label="Templates" value={templatesCount} href="/admin/templates" />
         <KpiCard label="Portfolio" value={portfolioCount} href="/admin/portfolio" />
         <KpiCard label="Leads" value={`${leadsCount} (${unreadLeadsCount} unread)`} href="/admin/leads?status=NEW&unread=true" />
         <KpiCard label="Projects" value="View" href="/admin/projects" ctaOnly />
@@ -62,7 +64,10 @@ export default async function AdminOverviewPage() {
           <Link href="/admin/services/new">New Service</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href="/admin/portfolio/new">New Portfolio Item</Link>
+          <Link href="/admin/templates/new">New Template</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/admin/portfolio">Portfolio Items</Link>
         </Button>
         <Button asChild variant="outline">
           <Link href="/admin/leads?unread=true">View Leads</Link>
