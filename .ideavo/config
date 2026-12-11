@@ -1,0 +1,29 @@
+{
+  "systemSetup": [],
+  "templateName": "custom",
+  "projectDependencies": [
+    { "name": "Install Dependencies", "command": "npm install" }
+  ],
+  "codeChecks": [
+    { "name": "Lint", "command": "npm run lint" }
+  ],
+  "buildSteps": [
+    { "name": "Generate Prisma Client", "command": "npx prisma generate" },
+    { "name": "Build Project", "command": "npm run build" }
+  ],
+  "runStep": [
+    { "name": "Run Dev Server", "command": "npm run dev -- -H 0.0.0.0 -p 3000", "port": 3000 }
+  ],
+  "deploySteps": [],
+  "cleanupFiles": [
+    ".next",
+    "node_modules",
+    ".env",
+    "lib/generated",
+    "tsconfig.tsbuildinfo"
+  ],
+  "packageManager": "npm",
+  "envPaths": [
+    { "name": "default", "path": ".env" }
+  ]
+}
